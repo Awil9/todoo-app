@@ -1,0 +1,20 @@
+﻿version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "5000:8080"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=server=db;database=todoo_db;user=root;password=Gokstad
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Gokstad
+      MYSQL_DATABASE: todoo_db
+    ports:
+      - "3307:3306"
